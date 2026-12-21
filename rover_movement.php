@@ -55,27 +55,35 @@
  *   DOWN  : (1, 0) -> 1 * 4 + 0 = 4
  */
 
-$matrixSize = 4;
-$cmds = ['RIGHT', 'UP', 'DOWN', 'LEFT', 'RIGHT', 'DOWN']
-
 function moveRover(int $matrixSize, array $cmds): int
 {
-  $curRow = $curCol = 0;
-  $moves = [
-   'RIGHT' => [0, 1],
-   'UP' => [-1, 0],
-   'DOWN' => [1, 0],
-   'LEFT' => [0, -1],
-  ];
-}
-foreach($cmd in $cmds) {
-  $newRow = ($curRow + $moves[$cmd][0]);
-  $newCol = ($curCol + $moves[$cmd][1]);
- if( 0 <= $newRow < $matrixSixe && 0 <= $newCol < $matrixSize) {
-   $curRow = $newRow;
-   $curCol = $newCol;
- }
-  return $curRow * $matrixSize + $curCol; 
+    if ($matrixSize < 1) {
+        throw new InvalidArgumentException('Matrix size must be at least 1.');
+    }
+
+    $curRow = $curCol = 0;
+    $moves = [
+        'RIGHT' => [0, 1],
+        'UP' => [-1, 0],
+        'DOWN' => [1, 0],
+        'LEFT' => [0, -1],
+    ];
+
+    foreach ($cmds as $command) {
+        $command = strtoupper(trim($command));
+        if (!isset($moves[$command])) {
+            continue;
+        }
+
+        $newRow = $curRow + $moves[$command][0];
+        $newCol = $curCol + $moves[$command][1];
+        if ($newRow >= 0 && $newRow < $matrixSize && $newCol >= 0 && $newCol < $matrixSize) {
+            $curRow = $newRow;
+            $curCol = $newCol;
+        }
+    }
+
+    return $curRow * $matrixSize + $curCol;
 }
 
 
