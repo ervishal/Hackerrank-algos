@@ -21,9 +21,8 @@ Print all  integers in  in reverse order as a single line of space-separated int
 
 $handle = fopen ("php://stdin","r");
 fscanf($handle,"%d",$n);
-$arr_temp = fgets($handle);
-$arr = explode(" ",$arr_temp);
-array_walk($arr,'intval');
+$arr_temp = trim(stream_get_contents($handle));
+$arr = $arr_temp === '' ? [] : array_map('intval', preg_split('/\s+/', $arr_temp));
 
 echo implode (' ', array_reverse($arr));
 

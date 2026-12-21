@@ -1,0 +1,25 @@
+name: PHP CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - name: Lint PHP files
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Run rover tests
+        run: php rover_movement.php
+      - name: Run command-line examples
+        shell: bash
+        run: |
+          test "$(printf '2\n3\n' | php solvemefirst.php)" = "5"
+          test "$(printf '1 2 3 4 5\n' | php minMax.php)" = "10 14"
+          test "$(printf '5\n1 2 3 4 5\n' | php arrays_ds.php)" = "5 4 3 2 1"
